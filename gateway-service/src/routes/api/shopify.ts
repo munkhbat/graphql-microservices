@@ -2,7 +2,6 @@ import { Router, Request, Response } from 'express';
 import { HTTP_STATUS_CODES } from '../../utils/interfaces/common';
 import { makeHttpRequest } from '../../utils/http';
 import { SERVER_URL } from '../../utils/consts';
-import ShopifyProductApi from '../../dataSources/shopify/productApi';
 
 const router = Router();
 
@@ -40,33 +39,5 @@ router.post(
     }
   }
 );
-
-
-router.post('/update/products', async (_req: Request, res: Response) => {
-  console.log('📦 Shopify webhook бараа шинэчлэлт хүлээн авлаа!');
-
-  const shopifyApi = new ShopifyProductApi(null);
-  await shopifyApi.updateProduct({});
-
-  res.status(200).send('Webhook received and forwarded!');
-});
-
-router.post('/create/products', async (_req: Request, res: Response) => {
-  console.log('📦 Shopify webhook бараа Бүртгэл хүлээн авлаа!');
-
-  const shopifyApi = new ShopifyProductApi(null);
-  await shopifyApi.updateProduct({});
-
-  res.status(200).send('Webhook received and forwarded!');
-});
-
-router.post('/delete/products', async (_req: Request, res: Response) => {
-  console.log('📦 Shopify webhook бараа устгал хүлээн авлаа!');
-
-  const shopifyApi = new ShopifyProductApi(null);
-  await shopifyApi.updateProduct({});
-
-  res.status(200).send('Webhook received and forwarded!');
-});
 
 export default router;

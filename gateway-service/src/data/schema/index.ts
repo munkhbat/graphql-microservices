@@ -1,6 +1,6 @@
 import { types as GlobalEnum } from './enum';
 import { interfaces as GlobalInterfaces } from './interfaces';
-
+import { types as UserTypes, queries as UserQueries, mutations as UserMutations } from './user/user.schema';
 
 
 export const types = `#graphql
@@ -11,6 +11,7 @@ export const types = `#graphql
 
   ${GlobalEnum}
   ${GlobalInterfaces}
+  ${UserTypes}
 
   type Response implements IResponse {
     success: Boolean!
@@ -22,13 +23,13 @@ export const types = `#graphql
 
 export const queries = `#graphql
   type Query {
-   
+   ${UserQueries}
   }
 `;
 
 export const mutations = `#graphql
   type Mutation {
-   
+   ${UserMutations}
   }
 `;
 
