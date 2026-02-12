@@ -1,0 +1,44 @@
+{
+    "name": "core-user-service",
+    "version": "1.0.0",
+    "description": "User Service",
+    "keywords": [],
+    "license": "ISC",
+    "author": "Badamsereejid.B",
+    "main": "index.ts",
+    "scripts": {
+        "build": "tsc -p . && cp -r src/locales dist/",
+        "dev": "cp ./env/.env.local .env && nodemon ./src/index.ts",
+        "prd": "cp ./env/.env.prd .env",
+        "start": "node ./dist/",
+        "stg": "cp ./env/.env.stg .env"
+    },
+    "dependencies": {
+        "axios": "^1.13.3",
+        "bcryptjs": "^3.0.3",
+        "body-parser": "^2.2.2",
+        "cors": "^2.8.6",
+        "dayjs": "^1.11.19",
+        "dotenv": "^17.2.3",
+        "express": "^5.2.1",
+        "i18n": "^0.15.3",
+        "joi": "^18.0.2",
+        "jsonwebtoken": "^9.0.3",
+        "morgan": "^1.10.1",
+        "pg": "^8.17.2",
+        "pg-hstore": "^2.3.4",
+        "sequelize": "^6.37.7"
+    },
+    "devDependencies": {
+        "@types/body-parser": "^1.19.6",
+        "@types/cors": "^2.8.19",
+        "@types/express": "^5.0.6",
+        "@types/i18n": "^0.13.12",
+        "@types/jsonwebtoken": "^9.0.10",
+        "@types/morgan": "^1.9.10",
+        "@types/node": "^25.0.10",
+        "nodemon": "^3.1.11",
+        "ts-node": "^10.9.2",
+        "typescript": "^5.9.3"
+    }
+}
